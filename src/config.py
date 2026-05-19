@@ -1,18 +1,28 @@
 """Single source of paths and hyperparameters. Edit values here; do not hardcode in scripts."""
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
-RESULTS_DIR = PROJECT_ROOT / "results"
+IS_KAGGLE = "KAGGLE_KERNEL_RUN_TYPE" in os.environ
+
+if IS_KAGGLE:
+    DATA_DIR = Path("/kaggle/input/data")
+    RESULTS_DIR = Path("/kaggle/working/results")
+else:
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    DATA_DIR = PROJECT_ROOT / "data"
+    RESULTS_DIR = PROJECT_ROOT / "results"
 
 
 @dataclass
 class Config:
-    # Paths
-    images_dir: Path = DATA_DIR / "images"
+    # Paths. images_root is the directory under which image files live;
+    # data.py builds a filename->path index, so it handles both the local
+    # flat layout (data/images/*.png) and the Kaggle nested layout
+    # (data/images_001/images/*.png, ..., images_012/images/*.png).
+    images_root: Path = DATA_DIR
     labels_csv: Path = DATA_DIR / "Data_Entry_2017.csv"
     results_dir: Path = RESULTS_DIR
 

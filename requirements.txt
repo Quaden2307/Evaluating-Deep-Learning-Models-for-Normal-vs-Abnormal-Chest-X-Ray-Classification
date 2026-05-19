@@ -7,3 +7,5 @@ matplotlib
 Pillow
 tqdm
 pyyaml
+jupyter
+ipykernel

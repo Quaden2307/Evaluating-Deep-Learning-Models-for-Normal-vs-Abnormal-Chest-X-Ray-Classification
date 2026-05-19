@@ -1,5 +1,8 @@
 PROJECT.md
 CLAUDE.md
+paper/
+kaggle_setup.md
+_archive/
 
 data/*
 !data/.gitkeep
@@ -23,7 +26,7 @@ env/
 .idea/
 *.swp
 
-.env
+.env2
 .env.*
 secrets.*
 credentials.*
